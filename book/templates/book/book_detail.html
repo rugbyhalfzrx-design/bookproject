@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}書籍詳細{% endblock title %}  
+
+{% block content %}
+  <div class="card m-3 shadow" style="width: 30rem;">
+    <h5 class="card-header">{{ object.title }}</h5>
+    <div class="card-body">
+      <p class="card-text">{{ object.text }}</p>
+      <div class="border p-4 mb-2">
+        {% for review in object.review_set.all %}
+        <div>
+          <h3 class="h4">{{ review.title }}</h3>
+          <div class="px-2">
+            <span>(投稿ユーザー：{{ review.user.username }})</span>
+            <h6>評価：{{ review.rate }}</h6>
+            <p>{{ review.text }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <a href="{% url 'list-book' %}" class="btn btn-primary m-2">一覧へ</a>
+      <a href="{% url 'review-book' object.pk %}" class="btn btn-primary m-2">レビューする</a>
+      <a href="{% url 'update-book' object.pk %}" class="btn btn-primary m-2">編集する</a>
+      <a href="{% url 'delete-book' object.pk %}" class="btn btn-warning m-2">削除する</a>
+      <h6 class="card-title">{{ object.category }}</h6>
+    </div>
+  </div>
+{% endblock content %}
+
+
+
+
